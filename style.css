@@ -1,0 +1,180 @@
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e0f7fa 0%, #fffde7 100%);
+    color: #333;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 60px 20px; /* Padding lebih besar agar gambar terlihat */
+    
+    /* MENGGUNAKAN GAMBAR BACKGROUND */
+    background-image: 
+        /* Overlay gradasi gelap agar teks putih mudah dibaca */
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)),
+        /* URL Gambar Seafood berkualitas tinggi */
+        url('https://images.unsplash.com/photo-1551248429-40975aa4de74?q=80&w=1600&auto=format&fit=crop'); 
+    
+    background-size: cover;       /* Gambar menutupi seluruh area */
+    background-position: center;   /* Gambar rata tengah */
+    background-repeat: no-repeat;  /* Gambar tidak mengulang */
+    
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* Bayangan lebih tegas */
+    color: white; /* Mengubah teks header jadi putih */
+}
+
+header h1 {
+    /* Mengubah warna teks menjadi putih agar kontras dengan background */
+    color: #ffffff; 
+    font-size: 3rem; /* Ukuran font lebih besar */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    /* Memberikan bayangan teks agar lebih "pop" */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+}
+
+.search-container {
+    display: flex;
+    justify-content: center;
+    gap: 0; /* Membuat input dan tombol menyatu */
+    max-width: 550px; /* Sedikit lebih lebar */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 50px; /* Membuat sudut membulat sempurna */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Bayangan lebih kuat pada kotak pencarian */
+    background-color: white; /* Memastikan background input putih */
+}
+
+#searchInput {
+    flex: 1;
+    padding: 18px 25px; /* Padding lebih besar */
+    border: none;
+    background-color: transparent; /* Membuat background input transparan */
+    font-size: 16px;
+    outline: none;
+    color: #333; /* Warna teks input tetap gelap */
+}
+
+#searchBtn {
+    padding: 18px 35px; /* Padding lebih besar */
+    background-color: #00796b; /* Warna teal yang segar */
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+}
+
+#searchBtn:hover {
+    background-color: #004d40;
+}
+
+.meal-grid {
+    display: grid;
+    /* Membuat kolom otomatis ke samping */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+    gap: 25px;
+    padding: 20px 0;
+    width: 100%;
+}
+
+.favorite-area {
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px dashed #00bcd4;
+}
+
+.favorite-area h2 {
+    text-align: center;
+    color: #00838f;
+    margin-bottom: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* Agar gambar tidak penyok/besar sebelah */
+}
+
+.card-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-info h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    height: 40px; /* Menjaga tinggi teks agar sejajar */
+    overflow: hidden;
+}
+
+.card-info button {
+    padding: 8px 12px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    color: white;
+}
+
+.card-info button:first-of-type { background-color: #ef6c00; } /* Detail */
+.fav-btn { background-color: #e91e63; } /* Favorit/Hapus */
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px; top: 10px;
+    font-size: 30px;
+    cursor: pointer;
+}

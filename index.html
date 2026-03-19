@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penjelajah Resep Seafood</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Pencari Resep Seafood</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari menu (ex: Salmon, Crab)...">
+            <button id="searchBtn">Cari</button>
+        </div>
+    </header>
+
+    <section id="favoriteSection" class="favorite-area">
+        <h2>Menu Favorit Saya ❤️</h2>
+        <div id="favoriteContainer" class="meal-grid">
+            <p class="empty-msg">Belum ada menu favorit.</p>
+        </div>
+    </section>
+    
+    <hr>
+
+    <main id="mealContainer" class="meal-grid">
+    </main>
+
+    <div id="resepModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
